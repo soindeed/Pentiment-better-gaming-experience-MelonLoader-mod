@@ -2,6 +2,12 @@
 
 A MelonLoader mod for **Pentiment** that adds three quality-of-life controls.
 
+> **AI-generated project notice**
+>
+> This project — including this README — was generated 100% by AI. While it works well on the publisher's machine, there is no guarantee it will run correctly on yours.
+>
+> Please do not expect issues submitted here to be resolved: I will only relay your problem to my AI agent and hope it can solve it. If you are able to, please troubleshoot and solve problems yourself — I personally know nothing about game mod development.
+
 ## Features
 
 | Feature | Default keyboard | Default gamepad | Description |
