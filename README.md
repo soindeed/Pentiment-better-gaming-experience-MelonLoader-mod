@@ -14,7 +14,7 @@ A MelonLoader mod for **Pentiment** that adds three quality-of-life controls.
 | --- | --- | --- | --- |
 | Skip Typewriter | `G` | Right Trigger | Instantly finishes the current dialogue text and advances. |
 | Reveal Text | `H` | Left Trigger | Instantly finishes the current dialogue text without advancing. |
-| Speed Boost | `Y` (hold) | RB (hold) | Moves the player at 3x speed while free movement is available. |
+| Speed Boost | `Y` (hold) | Right Shoulder / RB (hold) | Moves the player at 3x speed while free movement is available. |
 
 Speed Boost automatically returns to normal speed when the game disables free movement (dialogue, cutscenes, scripted movement), so it cannot affect those sequences.
 
@@ -26,21 +26,23 @@ All three bindings can be changed in game under **Options → Controls → Game 
 - **MelonLoader** 0.7.x (tested with 0.7.3 Open-Beta)
 - .NET 6 runtime (installed with MelonLoader)
 
-## Installation (prebuilt)
+## Installation
 
 1. Install [MelonLoader](https://melonwiki.xyz/) into the Pentiment folder and launch the game once so MelonLoader generates `MelonLoader/Il2CppAssemblies`.
-2. Copy `dist/PentimentSkipTypewriter.dll` into:
+2. Download `PentimentSkipTypewriter.dll` from the **Releases** page of this repository (or use `dist/PentimentSkipTypewriter.dll` if you cloned the source).
+3. Copy the DLL into the game's `Mods` folder:
 
    ```
    <Pentiment>\Mods\PentimentSkipTypewriter.dll
    ```
 
-3. Launch the game. The mod prints `Input actions initialized.` in `MelonLoader/Latest.log` once the game input is ready.
+4. Launch the game. The mod prints `Input actions initialized.` in `MelonLoader/Latest.log` once the game input is ready.
 
 ## Building from source
 
 1. Install MelonLoader and launch the game once to generate `MelonLoader/Il2CppAssemblies`.
-2. Build with the game folder passed as a property:
+2. Install the .NET 6 SDK or newer.
+3. Build with the game folder passed as a property:
 
    ```powershell
    dotnet build .\src -c Release -p:GameDir="C:\Program Files (x86)\Steam\steamapps\common\Pentiment"
@@ -54,10 +56,12 @@ All three bindings can be changed in game under **Options → Controls → Game 
 
    The script also accepts the `PENTIMENT_DIR` environment variable.
 
-3. The output DLL is written to `src/bin/Release/net6.0/PentimentSkipTypewriter.dll`.
+4. The output DLL is written to `src/bin/Release/net6.0/PentimentSkipTypewriter.dll`.
 
 ## Notes
 
-- This mod changes runtime input actions and UI rows of the game; it is intended for the Steam version listed above.
+- This mod changes runtime input actions and UI rows of the game; it is intended for the Steam version listed above. Other game versions may break the control rows or prevent the mod from loading.
 - If the game is launched without MelonLoader's generated assemblies, the mod cannot be built or loaded.
-- No network connection is required by the mod itself.
+- If the three rows do not appear under **Quick Response 6**, check `MelonLoader/Latest.log` for a warning from `PentimentSkipTypewriter`.
+- No network connection is required by the mod itself. If MelonLoader takes a long time to start while contacting its remote API, set `force_offline_generation = true` under `[unityengine]` in `UserData/Loader.cfg`.
+- To uninstall, delete `PentimentSkipTypewriter.dll` from the `Mods` folder. No game files are modified.
