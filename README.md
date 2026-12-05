@@ -1,4 +1,4 @@
-# Pentiment Skip Typewriter
+# Pentiment Better Gaming Experience
 
 A MelonLoader mod for **Pentiment** that adds three quality-of-life controls.
 
