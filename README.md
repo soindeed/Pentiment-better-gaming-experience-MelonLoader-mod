@@ -1,5 +1,7 @@
 # Pentiment Better Gaming Experience
 
+English | [简体中文](README.zh-CN.md)
+
 A MelonLoader mod for **Pentiment** that adds three quality-of-life controls.
 
 > **AI-generated project notice**
